@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Negai Media Player | Miracle Production</title>
+  <meta name="description" content="Privacy Policy for Negai Media Player (com.negai.player &amp; app.negai.player), an offline-first 4K HDR video player for Android by Miracle Production.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0B0C10" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="12" cy="12" r="7.5" stroke-dasharray="38 10" />
+          </svg>
+        </span>
+        <span>Miracle Production</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../#apps">Apps</a>
+        <a href="./" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container doc-wrap">
+    <div class="app-head">
+      <img class="app-icon" src="../../assets/icons/negai.png" alt="Negai Media Player app icon" width="60" height="60">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Privacy Policy</span>
+        <h1>Negai Media Player</h1>
+      </div>
+    </div>
+
+    <div class="doc-meta">
+      <div><strong>Publisher:</strong> Miracle Production</div>
+      <div><strong>Package IDs:</strong> <code>com.negai.player</code> &middot; <code>app.negai.player</code></div>
+      <div><strong>Effective Date:</strong> November 7, 2026</div>
+      <div><strong>Last Updated:</strong> December 2, 2026</div>
+    </div>
+
+    <div class="callout">
+      <strong>Zero Data Collection Commitment:</strong> Negai Media Player does <strong>not</strong> collect,
+      store, process, share, sell, or transmit any personal user data, personally identifiable information (PII),
+      usage telemetry, analytics, crash reports, advertising identifiers, or playback history to any developer servers.
+    </div>
+
+    <section class="doc-section">
+      <h2>1. Overview &amp; Local-First Architecture</h2>
+      <p>
+        <strong>Negai Media Player</strong> (&ldquo;Negai&rdquo;, &ldquo;the Application&rdquo;) is a hardware-accelerated
+        4K HDR video and anime player for <strong>Android</strong>, published by <strong>Miracle Production</strong>.
+      </p>
+      <p>
+        All media indexing, video/audio decoding, Vulkan/GLES shader rendering, bookmarks, and playback history happen
+        <strong>100% locally on your Android device</strong>. Negai operates zero developer accounts, zero analytics SDKs,
+        and zero advertising trackers.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>2. Distribution Editions (<code>com.negai.player</code> vs <code>app.negai.player</code>)</h2>
+
+      <h3>2.1. Google Play Edition (<code>com.negai.player</code>)</h3>
+      <ul>
+        <li><strong>Google Play Billing Only:</strong> Uses the official Google Play Billing API (<code>negai_premium_lifetime</code>) for optional <strong>Negai Premium</strong> unlock. All payment verification and restoration are handled exclusively by <strong>Google LLC</strong>; Negai never receives or stores payment card or billing details.</li>
+        <li><strong>No External Payment Links:</strong> External donation or sponsor links are omitted at compile time.</li>
+        <li><strong>Scoped Media Access Only:</strong> Never declares <code>MANAGE_EXTERNAL_STORAGE</code>.</li>
+      </ul>
+
+      <h3>2.2. GitHub Community Edition (<code>app.negai.player</code>)</h3>
+      <ul>
+        <li>Distributed via official <a href="https://github.com/Poison5820/Negai" rel="noopener">GitHub Releases</a> and Obtainium.</li>
+        <li><strong>No Billing SDKs:</strong> Contains zero Google Play Billing libraries. Optional community support links simply open in your default browser via standard Android intents.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>3. Device Permissions &amp; Strictly Local Purpose</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Scope</th>
+              <th>Strictly Local Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>READ_MEDIA_VIDEO</code> &amp; <code>READ_MEDIA_AUDIO</code></td>
+              <td>Android 13+</td>
+              <td>Discovers and plays local video files, companion external audio tracks (<code>.mka</code>, <code>.flac</code>, <code>.dts</code>), and external subtitles (<code>.ass</code>, <code>.srt</code>, <code>.vtt</code>).</td>
+            </tr>
+            <tr>
+              <td><code>READ_EXTERNAL_STORAGE</code> &amp; <code>READ_MEDIA_VISUAL_USER_SELECTED</code></td>
+              <td>Android 8–12 / Photo Picker</td>
+              <td>Reads user-selected local media folders, subtitles, and locally opened <code>.torrent</code> files from device storage or USB OTG.</td>
+            </tr>
+            <tr>
+              <td><code>MANAGE_EXTERNAL_STORAGE</code></td>
+              <td><code>app.negai.player</code> only</td>
+              <td>Optional All Files Access in the GitHub edition for fast scanning of nested companion audio/subtitle files. Omitted from <code>com.negai.player</code>.</td>
+            </tr>
+            <tr>
+              <td><code>INTERNET</code></td>
+              <td>User-initiated only</td>
+              <td>Connects directly only when you open a network URL, configure SMB/WebDAV/FTP/SFTP/Jellyfin/Emby/Plex/TorrServer servers, or enable optional online subtitle lookup, translation, or scrobbling.</td>
+            </tr>
+            <tr>
+              <td><code>MODIFY_AUDIO_SETTINGS</code></td>
+              <td>All builds</td>
+              <td>Configures local 3D spatial audio routing (HRTF/XTC), headphone/Bluetooth routing detection, and hardware volume boost.</td>
+            </tr>
+            <tr>
+              <td><code>FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td>
+              <td>All builds</td>
+              <td>Keeps media playback active in Picture-in-Picture or Audio-Only background playback mode.</td>
+            </tr>
+            <tr>
+              <td><code>POST_NOTIFICATIONS</code></td>
+              <td>Android 13+ (on demand)</td>
+              <td>Requested only when enabling Audio-Only playback so system media notification controls can be displayed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>4. Local Data Storage &amp; User Control</h2>
+      <p>All application data remains inside private app storage on your device:</p>
+      <ul>
+        <li><strong>Preferences &amp; Profiles (DataStore / JSON):</strong> Playback settings, theme options, per-folder presets, and video bookmarks with local <code>320 px</code> JPEG frame thumbnails.</li>
+        <li><strong>Playback History (Room SQLite):</strong> Last watched timestamps, attached SAF folder URIs, and per-episode track selections.</li>
+        <li><strong>Encrypted Local Credentials (Android Keystore AES-GCM):</strong> Passwords and access tokens for user-configured network servers or optional scrobbling accounts are encrypted locally and sent only to the services you explicitly connect.</li>
+      </ul>
+      <p>
+        <strong>How to Delete Your Data:</strong> Clear playback history, bookmarks, or network/scrobble credentials inside
+        <strong>Settings</strong>, uninstall Negai, or choose <strong>Android Settings &rarr; Apps &rarr; Negai &rarr; Storage &amp; cache &rarr; Clear storage</strong>.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>5. Open-Source Libraries &amp; Children&rsquo;s Privacy</h2>
+      <ul>
+        <li><strong>Open-Source Components:</strong> Negai incorporates permissive open-source libraries (Media3/ExoPlayer, FFmpeg without GPL modules, libass, HarfBuzz, SheenBidi, Anime4K, ArtCNN, AMD FidelityFX, OpenCV DIS, Qualcomm SGSR, RIFE, MIT KEMAR HRTF, ONNX Runtime, AndroidLiquidGlass, smbj, commons-net, JSch) running strictly on-device with zero tracking.</li>
+        <li><strong>Children&rsquo;s Privacy:</strong> Negai is a general-audience media player and does not knowingly collect personal information from anyone, including children under 13 (or the applicable age of digital consent).</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>6. Contact</h2>
+      <p>
+        For support, bug reports, or privacy questions regarding <strong>Negai Media Player</strong>, please open an
+        issue on our public tracker at
+        <a href="https://github.com/Poison5820/Negai/issues" rel="noopener">github.com/Poison5820/Negai/issues</a>
+        or reach out via the Google Play Store developer contact email listed on the application page.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Miracle Production</span>
+      <div class="footer-links">
+        <a href="../../">Studio Home</a>
+        <a href="https://github.com/Poison5820/Negai" rel="noopener">Negai GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

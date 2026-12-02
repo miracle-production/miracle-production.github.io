@@ -11,10 +11,14 @@ Static studio homepage and centralized Privacy Policy hub for **Miracle Producti
 ├── assets/
 │   ├── style.css               # Shared offline-first dark-mode stylesheet (zero external requests)
 │   └── icons/
-│       └── mezame.svg          # App icons displayed on the studio catalog & policy pages
-└── mezame/
+│       ├── mezame.svg          # App icons displayed on the studio catalog & policy pages
+│       └── negai.png
+├── mezame/
+│   └── privacy/
+│       └── index.html          # https://miracle-production.github.io/mezame/privacy/
+└── negai/
     └── privacy/
-        └── index.html          # https://miracle-production.github.io/mezame/privacy/
+        └── index.html          # https://miracle-production.github.io/negai/privacy/
 ```
 
 ## Adding a New App
