@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Mezame Enso | Miracle Production</title>
+  <meta name="description" content="Privacy Policy for Mezame Enso (app.mezame.alarm), an offline-first adaptive alarm clock for Android and Wear OS by Miracle Production.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0B0C10" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="12" cy="12" r="7.5" stroke-dasharray="38 10" />
+          </svg>
+        </span>
+        <span>Miracle Production</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../#apps">Apps</a>
+        <a href="./" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container doc-wrap">
+    <div class="app-head">
+      <img class="app-icon" src="../../assets/icons/mezame.svg" alt="Mezame Enso app icon" width="60" height="60">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Privacy Policy</span>
+        <h1>Mezame Enso</h1>
+      </div>
+    </div>
+
+    <div class="doc-meta">
+      <div><strong>Publisher:</strong> Miracle Production</div>
+      <div><strong>Package ID:</strong> <code>app.mezame.alarm</code></div>
+      <div><strong>Effective Date:</strong> December 2, 2026</div>
+      <div><strong>Last Updated:</strong> December 2, 2026</div>
+    </div>
+
+    <div class="callout">
+      <strong>Zero Data Collection Commitment:</strong> Mezame Enso does <strong>not</strong> collect, store,
+      process, share, sell, or transmit any personal user data, personally identifiable information (PII),
+      analytics, crash telemetry, advertising identifiers, or wake-up schedules to any developer or third-party servers.
+    </div>
+
+    <section class="doc-section">
+      <h2>1. Overview &amp; Local-First Architecture</h2>
+      <p>
+        <strong>Mezame Enso</strong> (&ldquo;Mezame&rdquo;, &ldquo;the Application&rdquo;) is an offline-first
+        adaptive and cyclic alarm clock for <strong>Android</strong> smartphones and <strong>Wear OS</strong>
+        smartwatches, published by <strong>Miracle Production</strong>.
+      </p>
+      <p>
+        All schedule calculations, alarm triggers, sound preferences, runtime states, and local JSON backups
+        happen <strong>100% locally on your Android device and paired Wear OS watch</strong>.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>2. Distribution Editions (<code>play</code> vs <code>direct</code>)</h2>
+      <p>
+        Mezame Enso shares a single <code>app.mezame.alarm</code> package ID across two distribution editions:
+      </p>
+
+      <h3>2.1. Google Play Edition (<code>play</code>)</h3>
+      <ul>
+        <li><strong>Zero Network Permissions:</strong> Declares <strong>zero</strong> <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, or <code>ACCESS_WIFI_STATE</code> permissions. It cannot open outbound network sockets or transmit data off-device.</li>
+        <li><strong>Zero Companion APK Sideloading:</strong> Declares no <code>REQUEST_INSTALL_PACKAGES</code> and embeds no Wear OS APK payload. Watch companion updates are handled by Google Play.</li>
+        <li><strong>Zero Unrestricted Battery Whitelist Prompt:</strong> Omits <code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code> and relies strictly on standard Android <code>AlarmManager.setAlarmClock()</code> exact alarms.</li>
+        <li><strong>Local Watch Sync Only:</strong> Uses the local Google Play Services <strong>Wearable Data Layer</strong> (Bluetooth / companion link) solely to synchronize alarms, groups, tags, dismiss/snooze events, and language preferences between your own paired watch and phone.</li>
+      </ul>
+
+      <h3>2.2. Direct Edition (<code>direct</code>)</h3>
+      <ul>
+        <li>Intended for manual local companion distribution (<code>mobile-direct-release.apk</code>).</li>
+        <li>Adds local LAN <strong>Wireless ADB</strong> watch installation (<code>adb-kt</code> over local Wi-Fi), <code>FileProvider</code> APK export, Bluetooth APK push via <code>ChannelClient</code>, and an optional battery-exemption prompt. Even in <code>direct</code> builds, zero analytics or external telemetry servers exist; Wi-Fi ADB RSA keys remain strictly inside app-private storage.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>3. Device Permissions &amp; Strictly Local Purpose</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Scope</th>
+              <th>Strictly Local Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>USE_EXACT_ALARM</code> (Android 13+) / <code>SCHEDULE_EXACT_ALARM</code> (Android 10–12)</td>
+              <td><code>play</code> &amp; <code>direct</code></td>
+              <td>Schedules exact wake-up alarms and optional pre-alert reminders via <code>AlarmManager.setAlarmClock()</code>.</td>
+            </tr>
+            <tr>
+              <td><code>USE_FULL_SCREEN_INTENT</code></td>
+              <td><code>play</code> &amp; <code>direct</code></td>
+              <td>Displays the Dismiss / Snooze ringing screen cleanly over the lockscreen when an alarm fires.</td>
+            </tr>
+            <tr>
+              <td><code>POST_NOTIFICATIONS</code></td>
+              <td><code>play</code> &amp; <code>direct</code></td>
+              <td>Shows active ringing alerts, optional pre-alert notifications, and persistent timer status.</td>
+            </tr>
+            <tr>
+              <td><code>FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td>
+              <td><code>play</code> &amp; <code>direct</code></td>
+              <td>Plays chosen alarm audio while an alarm rings.</td>
+            </tr>
+            <tr>
+              <td><code>WAKE_LOCK</code> &amp; <code>VIBRATE</code></td>
+              <td><code>play</code> &amp; <code>direct</code></td>
+              <td>Wakes screen/CPU cleanly at trigger time (including under Doze &amp; Direct Boot) and plays alarm vibration.</td>
+            </tr>
+            <tr>
+              <td><code>RECEIVE_BOOT_COMPLETED</code></td>
+              <td><code>play</code> &amp; <code>direct</code></td>
+              <td>Reschedules upcoming alarms immediately after device reboot (including Device-Encrypted Direct Boot storage).</td>
+            </tr>
+            <tr>
+              <td><code>INTERNET</code>, <code>ACCESS_WIFI_STATE</code>, <code>ACCESS_NETWORK_STATE</code>, <code>REQUEST_INSTALL_PACKAGES</code>, <code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
+              <td><code>direct</code> only</td>
+              <td>Local Wi-Fi ADB watch installation, local APK sharing via <code>FileProvider</code>, and direct battery-exemption settings prompt. Omitted completely from <code>play</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>4. Local Storage, Direct Boot &amp; Deleting Your Data</h2>
+      <p>All user data stays exclusively on your own devices:</p>
+      <ul>
+        <li><strong>SQLite / Room &amp; DataStore:</strong> Alarm groups, individual alarms, tags, ringtone URIs, and app settings inside app-private Credential-Encrypted (CE) storage.</li>
+        <li><strong>Direct Boot Cache (DE Storage):</strong> Minimal JSON snapshot of active alarms and chosen language inside Device-Encrypted (DE) storage so alarms still fire on lockscreen after an overnight restart before first PIN unlock. Contains zero personal identifiers.</li>
+        <li><strong>Local JSON Backups:</strong> Optional export/import via Android Storage Access Framework (SAF) directly to a file location you choose.</li>
+      </ul>
+      <p>
+        <strong>How to Delete Your Data:</strong> Clear all schedules inside the app, uninstall Mezame Enso, or select
+        <strong>Android Settings &rarr; Apps &rarr; Mezame &rarr; Storage &amp; cache &rarr; Clear storage</strong> to erase all local databases and Direct Boot caches permanently.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>5. Open-Source Libraries &amp; Children&rsquo;s Privacy</h2>
+      <ul>
+        <li><strong>Permissive Open-Source Attributions:</strong> Mezame Enso uses only permissive open-source dependencies (Apache License 2.0 &mdash; Jetpack Compose, Wear Compose M3, Room, AndroidX Tiles &amp; Watch Face Complications, Play Services Wearable, Kotlin / Coroutines / Serialization, and <code>rhythmcache/adb-kt</code> in <code>direct</code> only; strictly zero GPL/LGPL components).</li>
+        <li><strong>Children&rsquo;s Privacy:</strong> Mezame Enso is a general-utility local alarm clock application and collects zero personal information from anyone, including children under 13 (or the applicable age of digital consent).</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>6. Contact</h2>
+      <p>
+        For support, bug reports, or privacy questions regarding <strong>Mezame Enso</strong> or other
+        <strong>Miracle Production</strong> apps, please reach out through the Google Play Store developer contact
+        email listed on the application page.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Miracle Production</span>
+      <div class="footer-links">
+        <a href="../../">Studio Home</a>
+        <a href="https://github.com/miracle-production" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
